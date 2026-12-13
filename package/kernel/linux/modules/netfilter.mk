@@ -1307,6 +1307,20 @@ endef
 $(eval $(call KernelPackage,nft-core))
 
 
+define KernelPackage/nft-synproxy
+  SUBMENU:=$(NF_MENU)
+  TITLE:=Netfilter nf_tables SYNPROXY support
+  DEPENDS:=+kmod-nft-core +kmod-nf-conntrack
+  KCONFIG:=CONFIG_NFT_SYNPROXY
+  FILES:= \
+	$(LINUX_DIR)/net/netfilter/nf_synproxy_core.ko \
+	$(LINUX_DIR)/net/netfilter/nft_synproxy.ko
+  AUTOLOAD:=$(call AutoProbe,nf_synproxy_core nft_synproxy)
+endef
+
+$(eval $(call KernelPackage,nft-synproxy))
+
+
 define KernelPackage/nft-arp
   SUBMENU:=$(NF_MENU)
   TITLE:=Netfilter nf_tables ARP table support
